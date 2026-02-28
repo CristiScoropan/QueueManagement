@@ -1,0 +1,35 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Order
+{
+    public string OrderId { get; set; }
+    public string CustomerName { get; set; }
+    public DateTime OrderDate { get; set; }
+    public List<Product> Items { get; set; } = new List<Product>();
+
+    public Order(string orderId, string customerName)
+    {
+        OrderId = orderId;
+        CustomerName = customerName;
+        OrderDate = DateTime.Now;
+    }
+
+    public void AddItem(OrderItem item)
+    {
+        Items.Add(item);
+    }
+
+    public double GetFinalPrice()
+    {
+        double total = Items.Sum(i => i.GetTotal());
+
+        if (total > 500)
+        {
+            total *= 0.9; 
+        }
+
+        return total;
+    }
+}

@@ -1,0 +1,14 @@
+public class Spender
+{
+    public string GetHighestSpender(List<Order> allOrders)
+    {
+        return allOrders
+            .GroupBy(o => o.Name)
+            .Select(group => new
+            {
+                Name = group.Key,
+                TotalSpent = group.Sum(o => o.GetFinalPrice())
+            })
+            .OrderByDescending(x => x.TotalSpent)
+    }
+}
